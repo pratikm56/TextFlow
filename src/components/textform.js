@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-export default function TextForm() {
+export default function TextForm(props) {
     const [text, setText] = useState('');
 
     const handleChange = (e) => {
@@ -17,15 +17,21 @@ export default function TextForm() {
         setText(text.toUpperCase());
     };
 
+    const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    const charCount = text.length;
+
     return (
         <div className="container my-4">
         <form onSubmit={handleSubmit}>
+            <h1 className={`mb-3 text-${props.mode === 'dark' ? 'white' : 'dark'}`}>
+                <i className="fas fa-edit me-2">Enter your text below:</i>
+            </h1>
             <textarea
                 className="form-control"
                 value={text}
                 onChange={handleChange}
-                placeholder="Enter text here..."
                 rows="6"
+                style={props.mode === 'dark' ? { backgroundColor: '#042743', color: 'white', border: '3px solid #000205', borderRadius: '15px' } : { backgroundColor: 'lightgrey', color: 'black', border: '3px solid #000000', borderRadius: '15px' }}
             ></textarea>
             <button type="button" className="btn btn-primary mt-2" onClick={handleUppercase}>
                 Change to Uppercase
@@ -39,9 +45,11 @@ export default function TextForm() {
         <button type="button" className="btn btn-info mt-2 ms-2" onClick={() => setText(text.replace(/\s+/g, ' ').trim())}>
             Clear Extra Spaces
         </button>
-            <div className="alert alert-info mt-3">
+            <div className={`alert alert-${props.mode === 'dark' ? 'info' : 'info'} mt-3`} style={{borderRadius:'15px'}}>
                 <h5>Preview:</h5>
-                <p>{text || 'No text entered yet'}</p>
+                <p>{text || 'Enter Text to Preview'}</p>
+                <p><strong>Character Count:</strong> {charCount}</p>
+                <p><strong>Word Count:</strong> {wordCount}</p>
             </div>
         </form>
         </div>
