@@ -15,8 +15,14 @@ export default function TextForm(props) {
 
     const handleUppercase = () => {
         setText(text.toUpperCase());
+        props.showAlert('Converted to Uppercase', 'success');
     };
 
+    const copyToClipboard = () => {
+        navigator.clipboard.writeText(text);
+        props.showAlert('Text Copied to Clipboard', 'success');
+    };
+    
     const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
     const charCount = text.length;
 
@@ -36,14 +42,17 @@ export default function TextForm(props) {
             <button type="button" className="btn btn-primary mt-2" onClick={handleUppercase}>
                 Change to Uppercase
             </button>
-             <button type="button" className="btn btn-secondary mt-2 ms-2" onClick={() => setText(text.toLowerCase())}>
+             <button type="button" className="btn btn-secondary mt-2 ms-2" onClick={() => {setText(text.toLowerCase()); props.showAlert('Converted to Lowercase', 'success');}}>
             Change to Lowercase
         </button>
-        <button type="button" className="btn btn-warning mt-2 ms-2" onClick={() => setText('')}>
+        <button type="button" className="btn btn-warning mt-2 ms-2" onClick={() => {setText(''); props.showAlert('Text Cleared', 'success');}}>
             Clear Text
         </button>
-        <button type="button" className="btn btn-info mt-2 ms-2" onClick={() => setText(text.replace(/\s+/g, ' ').trim())}>
+        <button type="button" className="btn btn-info mt-2 ms-2" onClick={() => {setText(text.replace(/\s+/g, ' ').trim()); props.showAlert('Extra Spaces Removed', 'success');}}>
             Clear Extra Spaces
+        </button>
+        <button type="button" className="btn btn-success mt-2 ms-2" onClick={() => {copyToClipboard(); props.showAlert('Text Copied to Clipboard', 'success');}}>
+            Copy to Clipboard
         </button>
             <div className={`alert alert-${props.mode === 'dark' ? 'info' : 'info'} mt-3`} style={{borderRadius:'15px'}}>
                 <h5>Preview:</h5>
